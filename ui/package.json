@@ -1,0 +1,26 @@
+{
+  "name": "tillpoint-ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:demo": "tsc --noEmit && vite build --mode demo",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@preact/signals": "^2.12.0",
+    "@tauri-apps/api": "^2.13.0",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  },
+  "overrides": {
+    "css-what": "8.1.0",
+    "node-html-parser": "9.0.23"
+  }
+}

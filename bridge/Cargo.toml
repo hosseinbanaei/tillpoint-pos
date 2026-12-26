@@ -1,0 +1,11 @@
+[package]
+name = "tillpoint-bridge"
+version = "0.1.0"
+edition = "2024"
+description = "Browser preview server: serves the UI and exposes the same command API as the desktop shell, on loopback only"
+license = "MIT"
+
+[dependencies]
+tillpoint-core = { path = "../core" }
+tiny_http = "0.12"
+serde_json = "1"

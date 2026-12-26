@@ -1,0 +1,21 @@
+{
+  "name": "tillpoint",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Offline-first desktop point of sale",
+  "scripts": {
+    "setup": "npm --prefix ui ci",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "preview": "npm --prefix ui run build && cargo run -p tillpoint-bridge",
+    "build:web": "wasm-pack build web --release --target web && npm --prefix ui run build:demo",
+    "test": "cargo test --workspace && npm --prefix ui run typecheck",
+    "tauri": "tauri",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}

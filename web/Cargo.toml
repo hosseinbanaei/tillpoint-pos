@@ -1,0 +1,22 @@
+[package]
+name = "tillpoint-web"
+version = "0.1.0"
+edition = "2024"
+description = "Browser demo: the core compiled to WebAssembly with an in-memory store"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+tillpoint-core = { path = "../core" }
+serde_json = "1"
+wasm-bindgen = "0.2"
+
+# Supplies the clock and random source SQLite needs in a browser.
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+sqlite-wasm-rs = { version = "0.7", features = ["wasm-bindgen"] }
+
+# The bundled optimiser has to be told about the features current Rust emits.
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = ["-O", "--enable-bulk-memory", "--enable-nontrapping-float-to-int", "--enable-sign-ext", "--enable-mutable-globals", "--enable-reference-types", "--enable-multivalue"]
